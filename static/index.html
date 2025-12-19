@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TouchGal 游戏搜索</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-gamepad"></i> TouchGal 游戏搜索</h1>
+            <p class="subtitle">搜索 Galgame 游戏信息和下载资源</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="输入游戏名称或关键词...">
+                <button id="searchBtn">
+                    <i class="fas fa-search"></i> 搜索
+                </button>
+            </div>
+            <div class="options">
+                <label>
+                    <input type="checkbox" id="nsfwCheckbox">
+                    显示 NSFW 内容
+                </label>
+                <div class="limit-selector">
+                    <label>显示数量:</label>
+                    <select id="limitSelect">
+                        <option value="10">10</option>
+                        <option value="15" selected>15</option>
+                        <option value="20">20</option>
+                        <option value="30">30</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>搜索中...</p>
+        </div>
+
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <h2 id="resultsTitle"></h2>
+            <div class="games-grid" id="gamesGrid"></div>
+        </div>
+
+        <div class="downloads-section" id="downloadsSection" style="display: none;">
+            <button class="back-btn" id="backBtn">
+                <i class="fas fa-arrow-left"></i> 返回搜索结果
+            </button>
+            <h2 id="downloadsTitle"></h2>
+            <div class="downloads-list" id="downloadsList"></div>
+        </div>
+
+        <div class="empty-state" id="emptyState">
+            <i class="fas fa-search fa-3x"></i>
+            <h3>开始搜索游戏</h3>
+            <p>输入游戏名称或关键词来查找相关信息</p>
+        </div>
+
+        <footer>
+            <p>数据来源: TouchGal | 本工具仅用于学习和研究目的</p>
+        </footer>
+    </div>
+
+    <div class="modal" id="imageModal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <img id="modalImage" src="" alt="游戏封面">
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

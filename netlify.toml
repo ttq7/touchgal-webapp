@@ -1,0 +1,15 @@
+[build]
+  command = "echo 'No build needed'"
+  publish = "static"
+  functions = "functions"
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api"
+  status = 200
+  force = false
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
