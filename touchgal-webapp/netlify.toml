@@ -1,0 +1,22 @@
+[build]
+  command = "echo 'No build needed'"
+  publish = "static"
+
+[build.environment]
+  PYTHON_VERSION = "3.11"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+[[redirects]]
+  from = "/*"
+  to = "/.netlify/functions/api"
+  status = 200
+  force = false
+  conditions = {Path = ["/api/*"]}
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
